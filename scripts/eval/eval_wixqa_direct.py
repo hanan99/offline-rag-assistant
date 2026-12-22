@@ -8,8 +8,8 @@ from qdrant_client.models import Filter, FieldCondition, MatchValue
 from sentence_transformers import SentenceTransformer
 
 # Fixed paths
-DEFAULT_SPLIT = '/app/data/export/wixqa/wixqa_expertwritten_test.jsonl'
-DEFAULT_OUT   = '/app/data/export/wixqa/wixqa_expertwritten_retrieval_direct.csv'
+DEFAULT_SPLIT = '/path/to/wixqa_expertwritten_test.jsonl'
+DEFAULT_OUT   = '/path/to/wixqa_expertwritten_retrieval_direct.csv'
 
 def load_jsonl(path: str):
     with open(path, 'r', encoding='utf-8') as f:
