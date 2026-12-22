@@ -2,9 +2,9 @@
 """
 ts=$(date +%F)
 python3 scripts/tools/merge_jsonl_files.py \
-  --in data/export/Chunked/wiki_all_merged_2026-08-24.chunked.jsonl \
-       data/export/Chunked/znuny_chunked_2026-08-24.jsonl \
-  --out data/export/All_combined_$ts.jsonl \
+  --in path/to/wiki_all_merged_2026-08-24.chunked.jsonl \
+       path/to/znuny_chunked_2026-08-24.jsonl \
+  --out path/to/All_combined_$ts.jsonl \
   --dedup-key id
 """
 from __future__ import annotations
