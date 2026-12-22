@@ -1065,28 +1065,6 @@ def _extract_role_list(
 
     rows = _extract_people_rows(effective_hits)
 
-    for hit_index, hit in enumerate(effective_hits, start=1):
-        raw_text = _hit_text(hit)
-        split_rows = _split_table_rows(raw_text)
-
-        logger.warning(
-            "[evidence-debug] hit=%d title=%r split_rows=%d raw=%r",
-            hit_index,
-            _hit_title(hit),
-            len(split_rows),
-            raw_text[:4000],
-        )
-
-        for row_index, split_row in enumerate(split_rows, start=1):
-            logger.warning(
-                "[evidence-debug] hit=%d row=%d role=%r person=%r text=%r",
-                hit_index,
-                row_index,
-                _extract_field(split_row, _FIELD_ALIASES["role"]),
-                _extract_field(split_row, _FIELD_ALIASES["person"]),
-                split_row[:1000],
-            )
-
     candidates: List[Dict[str, Any]] = []
     seen = set()
 
