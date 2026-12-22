@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 import os, json, time, argparse, csv
+from qdrant_client import QdrantClient
 from typing import List, Dict, Any
 import numpy as np
 
 # ---- FIXED PATHS (your files) ----
-DEFAULT_SPLIT = "/app/data/export/wixqa/wixqa_expertwritten_test.jsonl"
-DEFAULT_OUT   = "/app/data/export/wixqa/wixqa_expertwritten_retrieval.csv"
+DEFAULT_SPLIT = "/path/to/wixqa_expertwritten_test.jsonl"
+DEFAULT_OUT   = "/path/to/wixqa_expertwritten_retrieval.csv"
 # You can run again with --split pointing to:
-#   /app/data/export/wixqa/wixqa_simulated_test.jsonl
-#   /app/data/export/wixqa/wixqa_synthetic_test.jsonl
+#   /path/to/wixqa_simulated_test.jsonl
+#   /path/to/wixqa_synthetic_test.jsonl
 # ----------------------------------
 
 RETRIEVER_IMPORT_OK = True
