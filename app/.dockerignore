@@ -1,0 +1,20 @@
+# heavy data/output
+data/
+models/
+**/*.sql
+**/*.jsonl
+**/*.log
+
+# common large artifacts
+**/*.npy
+**/*.pt
+**/*.bin
+**/*.tar
+**/*.tgz
+**/*.zip
+
+# caches / envs / VCS
+__pycache__/
+.venv/
+.git
+*.ipynb

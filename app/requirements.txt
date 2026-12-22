@@ -1,0 +1,27 @@
+fastapi==0.112.0
+uvicorn[standard]==0.30.0
+requests==2.32.3
+qdrant-client==1.9.0
+sentence-transformers==5.1.0
+transformers>=4.43
+lingua-language-detector==2.1.1
+huggingface_hub>=0.23
+safetensors>=0.4.3
+pydantic==2.7.4
+python-dotenv==1.0.1
+PyMySQL
+# --- ASGI servers for production ---
+uvicorn[standard]==0.30.*
+gunicorn==21.*
+
+sqlalchemy>=2.0
+pymysql>=1.1
+mwparserfromhell>=0.6.6
+beautifulsoup4>=4.12
+lxml>=5.0
+ftfy>=6.1
+regex>=2024.5.15
+transformers>=4.44
+
+
+

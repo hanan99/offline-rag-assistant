@@ -1,0 +1,15 @@
+data/
+qdrant_storage/
+ollama/
+models/
+.nginx_cache/
+*.sql
+*.jsonl
+*.log
+*.crt
+*.pem
+.htpasswd
+.env
+
+__pycache__/
+*.pyc

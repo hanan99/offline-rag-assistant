@@ -1,0 +1,165 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.15.4
+    restart: unless-stopped
+    volumes:
+      - ./qdrant_storage:/qdrant/storage
+    ports:
+      - "6333:6333"
+    networks: [backend]
+
+
+  ollama:
+    # ports:
+    #   - "127.0.0.1:11434:11434"
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes:
+      - ./ollama:/root/.ollama
+      - /root/models:/models:ro
+    expose:
+      - "11434"
+    environment:
+      - OLLAMA_KEEP_ALIVE=24h
+      - OLLAMA_NUM_PARALLEL=${OLLAMA_NUM_PARALLEL:-1}      # or 2 (start with 1 on CPU)
+      - OLLAMA_MAX_LOADED_MODELS=1
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list >/dev/null 2>&1 || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+      start_period: 5s
+
+
+  api:
+    build: ./app
+    restart: unless-stopped
+    env_file: .env
+    depends_on: [qdrant]
+    ports:
+      - "8001:8000"
+    volumes:
+       - ./api/prompts:/prompts:ro
+       - ./scripts:/app/scripts:ro
+       - ./state:/state
+       - ./configs/corp-ca.crt:/usr/local/share/ca-certificates/corp-ca.crt:ro
+       - ./app:/app:ro
+       - ./models:/models:ro
+       - ./data:/data
+       - ./cache:/cache    
+       - ./data/export:/app/data/export
+       - /home/hanna/company-chatbot/data/export:/app/data/export:ro
+       - ./data/prompts:/data/prompts
+
+    command: >
+      bash -lc "gunicorn api.main:app
+      -k uvicorn.workers.UvicornWorker
+      --chdir /app
+      --pythonpath /app
+      -w 4
+      --bind 0.0.0.0:8000
+      --timeout 0
+      --graceful-timeout 30
+      --max-requests 2000
+      --max-requests-jitter 200
+      --keep-alive 5"
+    environment:
+       - PYTHONPATH=/app
+       - SYSTEM_PROMPT_FILE=/data/prompts/system_strict.txt
+       - RETRIEVE_TOP_K=${RETRIEVE_TOP_K:-30}
+       - MIN_SCORE=${MIN_SCORE:-0.2}
+      #  - MW_API_URL=${MW_API_URL:-}        
+       - TRANSFORMERS_OFFLINE=1
+       - HF_HUB_OFFLINE=1
+       - HF_HOME=/models/.hf
+       - REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+       - PYTHONDONTWRITEBYTECODE=1
+       - USE_OLLAMA_QUERY_EMBED=false                # <-- turn on Ollama for query embeddings
+       - OLLAMA_URL=http://ollama:11434
+       - QUERY_PLANNER_ENABLED=${QUERY_PLANNER_ENABLED:-true}
+       - QUERY_PLANNER_URL=${QUERY_PLANNER_URL:-http://ollama:11434}
+       - QUERY_PLANNER_MODEL=${QUERY_PLANNER_MODEL:-llama3.1:8b}
+       - QUERY_PLANNER_TIMEOUT=${QUERY_PLANNER_TIMEOUT:-180}
+       - CHAT_DB_PATH=/state/chat.db
+       - LANG_CLASSIFIER_ENABLE=true
+       - LANG_CLASSIFIER_MODEL=papluca/xlm-roberta-base-language-detection
+       - TRANSFORMERS_CACHE=/models/hf
+       - QDRANT_PAYLOAD_INCLUDE=title,source,text,link,url,ticket_id,ticket_number,page_id,rev_id,created,id,article_id,attachment_id,path,metadata
+       - USE_RERANKER=${USE_RERANKER:-true}
+       - MEDIAWIKI39_VIEW_URL=https://wiki-tech.example.com/index.php
+       - MEDIAWIKI2_VIEW_URL=https://wiki-docs.example.com/index.php
+       - ZNUNY_TICKET_URL=https://tickets.example.com/otrs/index.pl?Action=AgentTicketZoom;TicketID=
+       - USE_LEXICAL=${USE_LEXICAL:-false}
+       - LEXICAL_DB_PATH=${LEXICAL_DB_PATH:-/data/export/lexical.sqlite}
+       - LEXICAL_TOP_K=${LEXICAL_TOP_K:-30}
+       - TORCH_NUM_THREADS=2
+       - TORCH_NUM_INTEROP_THREADS=1
+       - OMP_NUM_THREADS=1
+       - MKL_NUM_THREADS=1
+       - OPENBLAS_NUM_THREADS=1
+       - NUMEXPR_NUM_THREADS=1
+       - VECLIB_MAXIMUM_THREADS=1
+       - TOKENIZERS_PARALLELISM=false
+       - USE_GLINER=${USE_GLINER:-true}
+    healthcheck:
+          test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).read()\""]
+          interval: 15s
+          timeout: 10s
+          start_period: 120s
+          retries: 10
+    networks: [backend]
+
+  ui:
+    build: ./ui
+    restart: unless-stopped
+    env_file: .env
+    environment:
+       - API_URL=http://api:8000
+       - ZNUNY_TICKET_URL=https://tickets.example.com/otrs/index.pl?Action=AgentTicketZoom;TicketID=
+       - MEDIAWIKI39_VIEW_URL=https://wiki-tech.example.com/index.php
+       - MEDIAWIKI2_VIEW_URL=https://wiki-docs.example.com/index.php
+    depends_on:   
+      api:
+        condition: service_healthy
+    volumes:
+      - ./ui:/app                             # <-- add this line (bind mount your code)
+      - ./ui/.streamlit:/root/.streamlit:ro   # keep your Streamlit config
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health', timeout=3).read()"
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - backend
+
+
+  gateway:
+    image: nginx:alpine
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+      ui:
+        condition: service_healthy
+    ports:
+      - "443:443"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+      - ./nginx/htpasswd/.htpasswd:/etc/nginx/.htpasswd:ro
+    networks: [backend]
+
+
+
+networks:
+  backend:
+    name: company-chatbot_backend
+    driver: bridge
