@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASIC_USER="${BASIC_USER:-employee}"
-BASIC_PASS="${BASIC_PASS:-MyPass!}"
+BASIC_USER="${BASIC_USER:?Set BASIC_USER}"
+BASIC_PASS="${BASIC_PASS:?Set BASIC_PASS}"
 API_HOST="${API_HOST:-127.0.0.1}"
 API_PORT="${API_PORT:-443}"
 SINCE="${SINCE:-10m}"
