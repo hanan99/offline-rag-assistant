@@ -38,7 +38,7 @@ API_URL         = os.getenv("API_URL", "http://localhost:8001").rstrip("/")
 DATA_CSV        = os.getenv("DATA_CSV", "data/eval/queries_gold.csv")
 K_LIST          = [int(x) for x in os.getenv("K_LIST", "1,3,5,10").split(",") if x.strip()]
 
-# kept (not used for OR union anymore, but kept so your env doesn’t break)
+# kept (not used for OR union anymore, but kept so existing env settings don't break)
 MATCH_ON_CAND   = [s.strip() for s in os.getenv("MATCH_ON_CAND", "title,parent_id").split(",") if s.strip()]
 MATCH_ON_GOLD   = [s.strip() for s in os.getenv("MATCH_ON_GOLD", "title,parent_id").split(",") if s.strip()]
 
@@ -186,10 +186,6 @@ def metrics_for_query(cands: List[Dict[str, Any]], gold_ids: Set[str], ks: List[
         res[f"r@{k}"] = round(min(1.0, correct / float(G)), 6)
 
     return res
-
-def safe_mean(vals: List[Any]) -> float | None:
-    xs = [float(v) for v in vals if isinstance(v, (int, float))]
-    return round(sum(xs) / len(xs), 6) if xs else None
 
 # -------- main --------
 def main():
