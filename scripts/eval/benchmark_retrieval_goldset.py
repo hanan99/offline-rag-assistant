@@ -13,17 +13,17 @@ from sentence_transformers import SentenceTransformer
 BENCHMARKS = {
     "e5_base": {
         "collection": "bench_sample_e5_base",
-        "model": "/home/hanna/company-chatbot/models/hf/intfloat__multilingual-e5-base",
+        "model": "models/hf/intfloat__multilingual-e5-base",
         "query_prefix": "query: ",
     },
     "e5_large": {
         "collection": "bench_sample_e5_large",
-        "model": "/home/hanna/company-chatbot/models/hf/intfloat__multilingual-e5-large",
+        "model": "models/hf/intfloat__multilingual-e5-large",
         "query_prefix": "query: ",
     },
     "bge_m3": {
         "collection": "bench_sample_bge_m3",
-        "model": "/home/hanna/company-chatbot/models/bge-m3",
+       "model": "models/bge-m3",
         "query_prefix": "",
     },
 }
