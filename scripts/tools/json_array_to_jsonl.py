@@ -3,14 +3,14 @@
 """
 
 python3 scripts/tools/json_array_to_jsonl.py \
-  --in data/export/wiki2_api_export_2026-08-24.jsonl \
-  --out data/export/wiki2_api_export_2026-08-24.converted.jsonl
+  --in path/to/wiki2_api_export_2026-08-24.jsonl \
+  --out path/to/wiki2_api_export_2026-08-24.converted.jsonl
 
-cd ~/company-chatbot
+cd /path/to/project
 
 python3 scripts/tools/json_array_to_jsonl.py \
-  --in data/export/wiki39_api_export_2026-08-24_151902.jsonl\
-  --out data/export//wiki39_api_export_2026-08-24_151902.converted.jsonl
+  --in path/to/wiki39_api_export_2026-08-24_151902.jsonl\
+  --out path/to/wiki39_api_export_2026-08-24_151902.converted.jsonl
   
 """
 import argparse
