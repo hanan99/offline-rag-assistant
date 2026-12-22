@@ -15,8 +15,8 @@ Args:
 Example:
   env EMBED_BATCH=8 CPU_THREADS=2 \\
   python /app/scripts/embed_upsert.py \\
-     --in /app/data/export/parent_plus_wiki_chunks.jsonl \\
-     --collection parent_plus_wiki --reset --batch 8
+     --in /path/to/wiki_chunks.jsonl \\
+     --collection wiki_chunks --reset --batch 8
 """
 import argparse, hashlib, json, os, pathlib, time, gc
 import numpy as np, requests
@@ -126,13 +126,6 @@ def main():
 if __name__ == "__main__":
     main()
 
-
-
-
-
-
-
-
 """After embedding, sanity check retrieval directly against Qdrant:
 
 docker compose exec -T api python - <<'PY'
@@ -140,7 +133,7 @@ import os, requests, numpy as np
 from sentence_transformers import SentenceTransformer
 
 Q="http://qdrant:6333"
-C="parent_plus_wiki"
+C="wiki_chunks"
 MODEL=os.getenv("EMBED_MODEL","/models/bge-m3")
 
 def l2(v):
