@@ -1,31 +1,31 @@
 """
 Baseline (just answer correctness + citation, same as before)
 docker compose exec -T api sh -lc 'python scripts/eval/Answer_eval_enhanced.py \
-  --gold /app/data/eval/kw_only_queries.csv \
+  --gold /path/to/kw_only_queries.csv \
   --api-url http://localhost:8000/chat \
-  --out-jsonl /data/eval/results-GB10/enhanced_gemma2-9b_$(date +%F_%H%M%S).jsonl'
+  --out-jsonl /path/to/outut(date +%F_%H%M%S).jsonl'
 
 
-Full LLM sweep for one model (RECOMMENDED FOR YOUR PHASE 2)
+Full LLM sweep for one model 
 docker compose exec -T api sh -lc 'python scripts/eval/Answer_eval_enhanced.py \
-  --gold /app/data/eval/generation_gold.csv \
+  --gold /path/to/generation_gold.csv \
   --api-url http://localhost:8000/chat \
   --use-judge \
   --use-italian-judge \
   --check-confidence \
   --ollama-url http://localhost:11434 \
   --judge-model llama3.1:8b \
-  --out-jsonl /data/eval/results-GB10/EVAL_Widk_LLAMA3.1-8B_$(date +%F_%H%M%S).jsonl
+  --out-jsonl /path/to/output(date +%F_%H%M%S).jsonl
   '
 
 
 
 docker compose exec -T api sh -lc 'python scripts/eval/Answer_eval_enhanced.py \
-  --gold /app/data/eval/generation_gold.csv \
+  --gold /path/to/generation_gold.csv \
   --api-url http://localhost:8000/chat \
   --test-determinism \
   --determinism-runs 3 \
-  --out-jsonl results/llm_determinism_test_$(date +%F_%H%M%S).jsonl'
+  --out-jsonl path/to/output_$(date +%F_%H%M%S).jsonl'
 """
 
 import argparse
