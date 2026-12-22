@@ -28,10 +28,10 @@ How it detects refusal:
         IT: "Non lo so in base ai documenti indicizzati."
         EN: "I don't know based on the indexed documents."
     Both are already set as the --refusal-phrase defaults below, so you
-    normally don't need to pass anything. Override with your own
+    normally don't need to pass anything. Override it 
     --refusal-phrase (repeatable) or --refusal-field if you change chat.py.
 
-IMPORTANT caveat for building your negative gold set:
+IMPORTANT caveat for building the negative gold set:
     chat.py sets structured_only_bypass = explicit_contact_fact or wants_ip(query).
     Queries that look like contact lookups (email/phone) or IP questions skip
     the STRICT_MIN_TOP_SCORE / STRICT_MIN_AVG_TOPK early-exit entirely and go
@@ -161,7 +161,7 @@ def main() -> None:
         ],
         help=(
             "Substring indicating refusal; repeatable. Defaults to the two exact "
-            "dont_know strings from chat.py (IT/EN). Pass your own to override."
+            "dont_know strings from chat.py (IT/EN). Pass it to override."
         ),
     )
     p.add_argument("--out-jsonl", default=None)
