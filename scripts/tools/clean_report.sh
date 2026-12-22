@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
 
-echo "== company-chatbot cleanup report (dry-run) =="
+echo "== Cleanup report (dry-run) =="
 echo "Repo root: $ROOT"
 echo
 
