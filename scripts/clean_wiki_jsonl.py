@@ -61,8 +61,8 @@ if __name__ == "__main__":
     script_dir = os.path.dirname(os.path.abspath(__file__))
     project_dir = os.path.dirname(os.path.dirname(script_dir))  # Go up 2 levels to project root
     
-    input_file = os.path.join("/home/hanna/company-chatbot/data/export/wiki2_api_export_2026-08-24.converted.jsonl")
-    output_file = os.path.join("/home/hanna/company-chatbot/data/export/clean/wiki2_api_export_2026-08-24.converted.jsonl")
+    input_file = os.path.join("/path/to/wiki2_api_export.converted.jsonl")
+    output_file = os.path.join("/path/to/clean/wiki2_api_export_clean.converted.jsonl")
     
     clean_wiki_jsonl(input_file, output_file)
     
