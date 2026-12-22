@@ -12,11 +12,10 @@ Gold CSV columns:
   3) else keywords (if provided) matched in hit.title + hit.text + hit.link
 
 Keyword syntax:
-- OR: separate options by ';' or ','
-- AND within an option: use '+' or '+'
-Examples:
-  davide;cio;responsabile it
-  davide+cio;it managerF°
+- OR: separate options with ' ° '
+- AND within an option: use ' + '
+Example:
+  mario rossi + cio ° responsabile it
 """
 
 """
@@ -165,8 +164,7 @@ def norm_link(u: str) -> str:
          if k.lower() not in ("utm_source","utm_medium","utm_campaign","utm_term","utm_content")]
     q.sort()
 
-    # Important: keep scheme+netloc because you may have multiple wikis/hosts.
-    # If you WANT to ignore host differences, tell me and we’ll drop netloc.
+    # Keep scheme+netloc because there may be multiple wikis/hosts.
     return urlunsplit((sp.scheme.lower(), sp.netloc.lower(), path, urlencode(q, doseq=True), ""))
 
 
