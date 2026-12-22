@@ -51,10 +51,10 @@ def make_id(kind: str, parts: List[Any]) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
-    ap.add_argument("--wiki2", default="data/export/wiki2_chunks_from_dump.jsonl")
-    ap.add_argument("--wiki39", default="data/export/wiki39_chunks_from_dump.jsonl")
-    ap.add_argument("--znuny", default="data/export/znuny_all.jsonl")
-    ap.add_argument("--znuny_docling", default="data/export/znuny_attachments_docling.jsonl")
+    ap.add_argument("--wiki2", default="path/to/wiki2_chunks_from_dump.jsonl")                # <-- Replace with real path
+    ap.add_argument("--wiki39", default="path/to/wiki39_chunks_from_dump.jsonl")              # <-- Replace with real path
+    ap.add_argument("--znuny", default="path/to/znuny_all.jsonl")                             # <-- Replace with real path
+    ap.add_argument("--znuny_docling", default="path/to/znuny_attachments_docling.jsonl")     # <-- Replace with real path
     ap.add_argument("--attach-max-chars", type=int, default=1200)
     ap.add_argument("--attach-overlap", type=int, default=200)
     ap.add_argument("--min-chars", type=int, default=200)
