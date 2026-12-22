@@ -865,7 +865,7 @@ def extract_contacts_from_selected(selected: List[Dict[str, Any]], q: str) -> Li
             #
             # Examples:
             #   "Mario Rossi di Company Srl" -> "Mario Rossi"
-            #   "ISD Support of Company"     -> "ISD Support"
+            #   "IT Support of Company"     -> "IT Support"
             person = re.split(
                 r"(?i)\s+(?:of|from|at|for|di|del|della|per|presso)\s+",
                 person,
@@ -971,8 +971,8 @@ def extract_contacts_from_selected(selected: List[Dict[str, Any]], q: str) -> Li
 
                 elif kind == "internal_number":
                     # First accept explicitly labelled internal numbers:
-                    #   Interno: 3700
-                    #   Numero interno = 3700
+                    #   Interno: 1234
+                    #   Numero interno = 1234
                     contact_match = re.search(
                         r"(?ix)"
                         r"\b(?:"
@@ -989,7 +989,7 @@ def extract_contacts_from_selected(selected: List[Dict[str, Any]], q: str) -> Li
                     )
 
                     # MediaWiki key-value tables may be flattened without a field label:
-                    #   Mario Rossi | = 3700 |
+                    #   Mario Rossi | = 1234 |
                     #
                     # Because candidate_text starts exactly at the requested person's
                     # occurrence, allow the first nearby 3–6 digit value after that name.
