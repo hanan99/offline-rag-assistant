@@ -1,5 +1,5 @@
 # app/services/rewrite_service.py
-# ✅✅
+
 from __future__ import annotations
 
 import re
@@ -110,12 +110,6 @@ def rewrite_query_with_history(original_q: str, history_msgs: List[Dict]) -> str
     if not hist:
         return q
 
-    print(
-        f"[rewrite] enabled={QUERY_REWRITE_ENABLE} followup={looks_like_followup(q)} "
-        f"hist_chars={len(hist)} orig='{q}'",
-        flush=True,
-    )  # Lightweight debug line for tracing rewrite decisions.
-
     prompt = (
         "You are a query rewriter for an internal RAG system.\n"
         "Task: rewrite the user question into a SINGLE standalone search query for internal documents.\n"
@@ -144,12 +138,9 @@ def rewrite_query_with_history(original_q: str, history_msgs: List[Dict]) -> str
         r.raise_for_status()
         rewritten = (r.json().get("response") or "").strip()
 
-        print(f"[rewrite] out='{rewritten}'", flush=True)
-
         if rewritten and len(rewritten) >= 3:
             return rewritten  # Use rewritten standalone query if the model returned something usable.
         return q
 
     except Exception as e:
-        print(f"[rewrite] error={e}", flush=True)  # Fail closed: keep original query if rewrite fails.
         return q
