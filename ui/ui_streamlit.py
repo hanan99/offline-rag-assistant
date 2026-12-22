@@ -1,4 +1,4 @@
-# /home/hanna/company-chatbot/ui/ui_streamlit.py
+
 import os
 import time
 import re
@@ -340,7 +340,7 @@ with st.sidebar:
     )
 
     st.session_state.scope = scope_map[scope_label]
-    # st.caption(f"Active scope: **{st.session_state.scope}**")
+
 
     if st.session_state.scope != prev_scope:
         _cancel_active_request(reason="scope_change", silent=True)
@@ -349,22 +349,11 @@ with st.sidebar:
         st.rerun()
 
     active_rid = st.session_state.get("active_request_id")
-    if active_rid:
-        # st.caption(f"Active request: `{active_rid}`")
-        # st.caption("Request controls")
-        
-
+    if active_rid:     
         if st.button("⛔ Stop current request", use_container_width=True):
             _cancel_active_request(reason="stop_button")
             st.rerun()
         st.caption("⛔ Stop current request: cancels the running request.")
-
-        # if st.button("🔄 Refresh current request", use_container_width=True):
-        #     _poll_active_request_once()
-        #     st.rerun()
-        # st.caption("🔄 Refresh current request: checks whether the request is finished.")
-
-    # st.caption("Chat controls")
 
 
     if st.button("🆕 New chat", use_container_width=True):
