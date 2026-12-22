@@ -1,10 +1,10 @@
 #!/bin/bash
 set -e
 
-GOLD="/home/hanna/company-chatbot/app/data/eval/generation_gold.csv"
+GOLD="/path/to/generation_gold.csv"
 API_URL="http://localhost:8001/chat"
 OLLAMA_URL="http://localhost:11434"
-RESULTS_DIR="/home/hanna/company-chatbot/data/eval/resultsgb10"
+RESULTS_DIR="/path/to/resultsgb10"
 mkdir -p "$RESULTS_DIR"
 
 run_test() {
@@ -48,10 +48,10 @@ cd /home/hanna/company-chatbot
 # =====================
 # PHASE A: Best Embedding (Fixed: llama3.1:8b + Medium threshold)
 # =====================
-run_test 1 "gb10_e5-large"           "/models/hf/intfloat__multilingual-e5-large" "llama3.1:8b" "0.45" "0.30" "--use-judge"
-run_test 2 "gb10_bge_m3"             "/models/bge-m3"                              "llama3.1:8b" "0.45" "0.30" "--use-judge"
-run_test 3 "gb10_all_mpnet"          "/models/all-mpnet-base-v2"                   "llama3.1:8b" "0.45" "0.30" "--use-judge"
-run_test 4 "gb10_paraphrase_minilm"  "/models/paraphrase-multilingual-minilm"      "llama3.1:8b" "0.45" "0.30" "--use-judge"
+run_test 1 "gb10_e5-large"           "/path/to/intfloat__multilingual-e5-large" "llama3.1:8b" "0.45" "0.30" "--use-judge"
+run_test 2 "gb10_bge_m3"             "/path/to/bge-m3"                              "llama3.1:8b" "0.45" "0.30" "--use-judge"
+run_test 3 "gb10_all_mpnet"          "/path/to/all-mpnet-base-v2"                   "llama3.1:8b" "0.45" "0.30" "--use-judge"
+run_test 4 "gb10_paraphrase_minilm"  "/path/to/paraphrase-multilingual-minilm"      "llama3.1:8b" "0.45" "0.30" "--use-judge"
 
 echo "PHASE A COMPLETE - Check results and determine best embedding"
 echo "Best embedding will be used in Phase B"
