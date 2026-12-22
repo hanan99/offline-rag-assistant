@@ -220,7 +220,7 @@ def propose_query_plan_with_llm(
     Examples:
     - Exchange
     - Nutanix
-    - NutanixALA
+    - NutanixPROD
     - DataCore
 
     entity_type:
@@ -332,7 +332,7 @@ def propose_query_plan_with_llm(
         "operation": "get",
         "source_scope": "mixed",
         "company": "ExampleCorp",
-        "entity": "NutanixALA",
+        "entity": "NutanixPROD",
         "entity_type": "system",
         "property": "username"
     }}
@@ -791,15 +791,6 @@ def detect_aggregation_target_and_subject(
     Examples:
         "Quali server usano Nutanix?"
             -> ("server", "Nutanix")
-
-        "Which companies use VMware?"
-            -> ("company", "VMware")
-
-        "List all servers with Commvault"
-            -> ("server", "Commvault")
-
-        "How many customers use Fortigate?"
-            -> ("company", "Fortigate")
     """
     q = re.sub(r"\s+", " ", (query or "")).strip()
 
@@ -890,9 +881,6 @@ def detect_aggregation_intent(query: str) -> bool:
     Examples:
     - Which servers use Nutanix?
     - Quali server usano Nutanix?
-    - Which companies use VMware?
-    - List all servers with Commvault.
-    - How many customers use Fortigate?
 
     This only detects the query shape.
     It does NOT perform retrieval.
@@ -1195,7 +1183,7 @@ def parse_query(query: str, today: Optional[date] = None) -> ParsedQuery:
                 company_confidence = 0.65
 
             # Case 2: regex captured too much, but GLiNER found a cleaner company inside it.
-            # Example: "ISD Support of ACME" -> "ACME"
+
             elif (
                 gliner_company.lower() in company_candidate.lower()
                 and gliner_company.lower() != company_candidate.lower()
