@@ -78,10 +78,10 @@ def main() -> int:
     ap.add_argument("--in", dest="inp", required=True)
     ap.add_argument("--collection", required=True)
     ap.add_argument("--qdrant-url", default="http://localhost:6333")
-    ap.add_argument("--embed-model", default="/models/hf/intfloat__multilingual-e5-large")
+    ap.add_argument("--embed-model", default="/path/to/intfloat__multilingual-e5-large")    # <-- Replace with real path
     ap.add_argument("--batch", type=int, default=64)
-    ap.add_argument("--state", default="data/export/state/embed_company_docs_unified_e5.json")
-    ap.add_argument("--cache", default="data/export/emb_cache/company_docs_unified_e5.sqlite")
+    ap.add_argument("--state", default="path/to/embed_company_docs_unified_e5.json")        # <-- Replace with real path
+    ap.add_argument("--cache", default="path/to/company_docs_unified_e5.sqlite")            # <-- Replace with real path
     ap.add_argument("--limit", type=int, default=0, help="0 = no limit")
     ap.add_argument("--recreate", action="store_true", help="create collection if missing")
     ap.add_argument("--wait", action="store_true", help="wait for qdrant upserts to commit")
