@@ -1,10 +1,10 @@
 #!/bin/bash
 set -e
 
-GOLD="/home/hanna/company-chatbot/app/data/eval/generation_gold.csv"
+GOLD="/path/to/generation_gold.csv"
 API_URL="http://localhost:8001/chat"
 OLLAMA_URL="http://localhost:11434"
-RESULTS_DIR="/home/hanna/company-chatbot/data/eval/resultsgb10"
+RESULTS_DIR="/path/to/resultsgb10"
 
 run_test() {
     local test_id=$1
@@ -39,7 +39,7 @@ run_test() {
     echo "Test $test_id complete!"
 }
 
-cd /home/hanna/company-chatbot
+cd /path/to/project
 
 # Re-run with lower threshold (0.15) for smaller models
 run_test 3 "gb10_all_mpnet"         "/models/all-mpnet-base-v2"              "llama3.1:8b" "0.15" "0.10" "--use-judge"
