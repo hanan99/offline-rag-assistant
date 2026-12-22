@@ -18,7 +18,7 @@ mismatches_detail = []
 for p in points:
     payload = p['payload']
     metadata_scope = payload.get('scope', 'unknown')  # 'italian', 'english', 'mixed'
-    text = payload.get('text', '')  # ← FIXED: was 'full_text'
+    text = payload.get('text', '')  
     
     # Simple language detection (Italian has common words like "il", "che", "e")
     italian_words = {'il', 'della', 'che', 'di', 'da', 'per', 'con', 'sono', 'e', 'è'}
