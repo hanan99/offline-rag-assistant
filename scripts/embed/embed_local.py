@@ -2,8 +2,7 @@
 #!/usr/bin/env python3
 
 """
-cd /home/hanna/company-chatbot
-
+cd /path/to/offline-rag-assistant
 nohup docker compose exec -T api python /app/scripts/embed/embed_local.py \
   --input /data/export/All_combined_2026-08-24.jsonl \
   --collection e5-large_v2 \
