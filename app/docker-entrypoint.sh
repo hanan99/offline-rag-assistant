@@ -1,4 +1,6 @@
+# Install GLiNER only when explicitly enabled (requires internet if not already installed).
 #!/bin/sh
+
 set -eu
 
 # Force offline/local behavior for Hugging Face / Transformers.
