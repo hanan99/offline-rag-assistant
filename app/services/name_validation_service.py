@@ -77,7 +77,7 @@ def classify_names_llm(
             "- For each item return: text, is_person (true/false), confidence (0-1), reason (short).\n"
             "- A PERSON NAME must refer to an actual human being.\n"
             "- If the item is a company, role, department, office, team, location, city, region, email, hostname, ticket id, or generic phrase -> is_person=false.\n"
-            "- Examples of NOT person names: 'Responsabile Sistemi', 'IT Manager', 'Castelfranco Veneto', 'Padova', 'Support Team'.\n"
+            "- Examples of NOT person names: 'Responsabile Sistemi', 'IT Manager', 'Milano', 'Padova', 'Support Team'.\n"
             "- If unsure, set is_person=false and confidence<=0.6.\n\n"
             f"LANG_HINT: {lang_hint}\n"
             "ITEMS:\n" + "\n".join(f"- {x}" for x in to_check) + "\n"
