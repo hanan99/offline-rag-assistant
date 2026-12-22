@@ -10,7 +10,7 @@ Resumable: keeps a JSON state with last processed index and appends rows to CSV.
 
 Assumptions:
 - Dataset JSONL has fields: {"question": "...", "answer": "..."}  (gold under "answer")
-- Your API serves POST /chat with body {"query": "..."} and returns {"answer": "...", "retrieval_metrics": {...}}.
+- Your API serves POST /chat with body {"q": "..."} and returns {"answer": "...", "retrieval_metrics": {...}}.
 """
 
 import os, sys, json, time, argparse, csv, re, math, statistics, string, requests
@@ -18,9 +18,9 @@ from typing import List, Dict, Any, Tuple
 import numpy as np
 
 # ----- Defaults (adjustable) -----
-DEFAULT_SPLIT  = os.getenv('WIXQA_SPLIT',  '/app/data/export/wixqa/wixqa_synthetic_test.jsonl')
-DEFAULT_OUT    = os.getenv('WIXQA_OUT',    '/app/data/export/wixqa/wixqa_eval_results.csv')
-DEFAULT_STATE  = os.getenv('WIXQA_STATE',  '/app/data/export/wixqa/wixqa_eval_state.json')
+DEFAULT_SPLIT  = os.getenv('WIXQA_SPLIT',  '/path/to/wixqa_synthetic_test.jsonl')
+DEFAULT_OUT    = os.getenv('WIXQA_OUT',    '/path/to/wixqa_eval_results.csv')
+DEFAULT_STATE  = os.getenv('WIXQA_STATE',  '/path/to/wixqa_eval_state.json')
 API_URL        = os.getenv('API_URL',      'http://api:8000').rstrip('/')
 TIMEOUT_S      = float(os.getenv('EVAL_TIMEOUT', '120'))
 TOPK_KEEP      = int(os.getenv('EVAL_TOPK_KEEP', '12'))  # for info only; real topK is controlled by the API
