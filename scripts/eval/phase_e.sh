@@ -1,15 +1,15 @@
 #!/bin/bash
 set -e
 
-GOLD="/home/hanna/company-chatbot/app/data/eval/generation_gold.csv"
+GOLD="/path/to/generation_gold.csv"
 API_URL="http://localhost:8001/chat"
 OLLAMA_URL="http://localhost:11434"
-RESULTS_DIR="/home/hanna/company-chatbot/data/eval/resultsgb10"
+RESULTS_DIR="/path/to/resultsgb10"
 mkdir -p "$RESULTS_DIR"
 
 # ⚠️ UPDATE with final confirmed best combination!
 BEST_EMBED_COLLECTION="gb10_e5-large"
-BEST_EMBED_MODEL="/models/hf/intfloat__multilingual-e5-large"
+BEST_EMBED_MODEL="/path/to/intfloat__multilingual-e5-large"
 BEST_LLM="llama3.1:8b"
 BEST_TOP="0.45"
 BEST_AVG="0.30"
@@ -47,7 +47,7 @@ run_test() {
     echo "Test $test_id complete!"
 }
 
-cd /home/hanna/company-chatbot
+cd /path/to/project
 
 run_test 18 "$BEST_EMBED_COLLECTION" "$BEST_EMBED_MODEL" "$BEST_LLM" "$BEST_TOP" "$BEST_AVG" "--use-judge"
 run_test 19 "$BEST_EMBED_COLLECTION" "$BEST_EMBED_MODEL" "$BEST_LLM" "$BEST_TOP" "$BEST_AVG" "--use-judge --use-italian-judge"
