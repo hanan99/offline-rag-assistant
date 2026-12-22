@@ -31,15 +31,22 @@ and the Docker-based deployment.
 
 ```mermaid
 flowchart LR
-    user([User]) --> nginx[nginx<br/>basic auth, TLS]
-    nginx --> ui[Streamlit UI]
-    ui --> api[FastAPI backend]
-    api --> retr[Hybrid retrieval<br/>vector + BM25 + rerank]
-    retr --> qdrant[(Qdrant)]
-    retr --> fts[(SQLite FTS / BM25)]
-    api --> llm[Ollama<br/>local LLM]
+    wiki[(Wiki docs)] --> ingest
+    tickets[(Support tickets)] --> ingest
     ingest[Ingestion scripts<br/>export, clean, chunk, embed] --> qdrant
     ingest --> fts
+    user([User]) --> nginx[nginx<br/>basic auth, TLS]
+    nginx -->|/| ui[Streamlit UI]
+    nginx -->|/api/| lb[API load balancer<br/>nginx, least_conn]
+    ui --> lb
+    lb --> api1[FastAPI instance 1]
+    lb --> api2[FastAPI instance 2]
+    api1 --> retr[Hybrid retrieval<br/>vector + BM25 + rerank]
+    api2 --> retr
+    retr --> qdrant[(Qdrant)]
+    retr --> fts[(SQLite FTS / BM25)]
+    api1 --> llm[Ollama<br/>local LLM]
+    api2 --> llm
 ```
 
 ## Evaluation
