@@ -43,13 +43,13 @@ services:
        - ./api/prompts:/prompts:ro
        - ./scripts:/app/scripts:ro
        - ./state:/state
-       - ./configs/corp-ca.crt:/usr/local/share/ca-certificates/corp-ca.crt:ro
+  
        - ./app:/app:ro
        - ./models:/models:ro
        - ./data:/data
        - ./cache:/cache    
        - ./data/export:/app/data/export
-       - /home/hanna/company-chatbot/data/export:/app/data/export:ro
+       
        - ./data/prompts:/data/prompts
 
     command: >
@@ -75,7 +75,7 @@ services:
        - HF_HOME=/models/.hf
        - REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
        - PYTHONDONTWRITEBYTECODE=1
-       - USE_OLLAMA_QUERY_EMBED=false                # <-- turn on Ollama for query embeddings
+       # - USE_OLLAMA_QUERY_EMBED=false                # <-- turn on Ollama for query embeddings
        - OLLAMA_URL=http://ollama:11434
        - QUERY_PLANNER_ENABLED=${QUERY_PLANNER_ENABLED:-true}
        - QUERY_PLANNER_URL=${QUERY_PLANNER_URL:-http://ollama:11434}
@@ -123,8 +123,8 @@ services:
       api:
         condition: service_healthy
     volumes:
-      - ./ui:/app                             # <-- add this line (bind mount your code)
-      - ./ui/.streamlit:/root/.streamlit:ro   # keep your Streamlit config
+      - ./ui:/app                            
+      - ./ui/.streamlit:/root/.streamlit:ro   
     healthcheck:
       test:
         [
@@ -161,5 +161,5 @@ services:
 
 networks:
   backend:
-    name: company-chatbot_backend
+    name: rag_backend
     driver: bridge
